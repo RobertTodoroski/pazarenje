@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пазарење и Достава - 180 ден.</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 15px; line-height: 1.5; }
+    .box { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+    input, textarea, button { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
+    button { background: #16a34a; color: white; border: none; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>🛒 Пазарење по список и достава</h1>
+    <p><strong>Цена: 180 ден.</strong> + фискална сметка</p>
+    <ul>
+      <li>📝 Ние пазариме сè по твој список</li>
+      <li>🏢 Качување на спрат директно до врата</li>
+      <li>🚗 Без паркинг, казни, гужви и мрзнење на ладно</li>
+      <li>⏰ Закажување точно време на достава</li>
+    </ul>
+  </div>
+
+  <form class="box" onsubmit="event.preventDefault(); alert('Нарачката е испратена!');">
+    <h3>Нарачај веднаш</h3>
+    
+    <label>Список за пазарење:</label>
+    <textarea rows="4" placeholder="Пр. 2л млеко, леб, 1кг банани, пакет вода..." required></textarea>
+
+    <label>Датум и точно време на достава:</label>
+    <input type="datetime-local" required>
+
+    <label>Адреса, спрат и стан:</label>
+    <input type="text" placeholder="Пр. Ул. Маршал Тито 12, 4-ти спрат, стан 9" required>
+
+    <label>Телефон за контакт:</label>
+    <input type="tel" placeholder="07X XXX XXX" required>
+
+    <p><strong>Вкупно за услуга и качување: 180 ден.</strong></p>
+    <button type="submit">Закажи достава</button>
+  </form>
+
+</body>
+</html>
