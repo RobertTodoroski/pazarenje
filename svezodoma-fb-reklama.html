@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SvezoDoma - Facebook Страница и Реклама Мокап</title>
+<style>
+  :root {
+    --fb-bg: #f0f2f5;
+    --fb-card: #ffffff;
+    --fb-blue: #0866ff;
+    --fb-text: #050505;
+    --fb-muted: #65676b;
+    --fb-border: #ced0d4;
+    --brand-green: #16a34a;
+    --brand-dark: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--fb-bg); color: var(--fb-text); padding-bottom: 3rem; }
+
+  /* Top FB Bar */
+  .fb-navbar {
+    background: var(--fb-card);
+    height: 56px;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .fb-left { display: flex; align-items: center; gap: 0.6rem; }
+  .fb-logo {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--fb-blue); color: white;
+    font-size: 1.7rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fb-search {
+    background: var(--fb-bg); border: none;
+    padding: 0.6rem 1rem; border-radius: 99px;
+    width: 240px; font-size: 0.9rem; outline: none;
+  }
+
+  /* Page Header Container */
+  .page-header-wrap { background: var(--fb-card); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .page-container { max-width: 940px; margin: 0 auto; }
+
+  .cover-photo {
+    height: 260px;
+    background: linear-gradient(135deg, #16a34a 0%, #059669 60%, #047857 100%);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 3rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-photo h2 { font-size: 2.1rem; max-width: 550px; line-height: 1.2; margin-bottom: 0.5rem; }
+  .cover-photo p { font-size: 1.05rem; opacity: 0.95; }
+  .cover-emojis {
+    position: absolute; right: 2.5rem; bottom: 1.5rem;
+    font-size: 3.5rem; letter-spacing: 0.5rem; opacity: 0.9;
+  }
+
+  .profile-bar {
+    padding: 0 1.5rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: -36px;
+    position: relative;
+  }
+  .profile-identity { display: flex; align-items: flex-end; gap: 1rem; }
+  .avatar {
+    width: 128px; height: 128px; border-radius: 50%;
+    background: #ffffff; border: 4px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .page-titles { padding-bottom: 0.4rem; }
+  .page-titles h1 { font-size: 1.75rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem; }
+  .verified {
+    background: var(--fb-blue); color: white; font-size: 0.7rem;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .page-stats { color: var(--fb-muted); font-size: 0.9rem; font-weight: 600; margin-top: 0.2rem; }
+
+  .page-actions { display: flex; gap: 0.5rem; padding-bottom: 0.4rem; }
+  .btn-fb-primary {
+    background: var(--fb-blue); color: white; border: none;
+    padding: 0.55rem 1.1rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+  }
+  .btn-fb-secondary {
+    background: #e4e6eb; color: var(--fb-text); border: none;
+    padding: 0.55rem 1.1rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+  }
+
+  .page-tabs {
+    border-top: 1px solid #e4e6eb;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 0.9rem 1rem;
+    font-weight: 600;
+    color: var(--fb-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .tab.active { color: var(--fb-blue); border-bottom-color: var(--fb-blue); }
+
+  /* Two-Column Feed Layout */
+  .feed-layout {
+    max-width: 940px;
+    margin: 1.25rem auto 0;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .fb-card {
+    background: var(--fb-card);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .fb-card h3 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+  .intro-item { display: flex; align-items: center; gap: 0.65rem; font-size: 0.92rem; margin-bottom: 0.65rem; color: var(--fb-text); }
+  .intro-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+
+  /* Sponsored Ad Post */
+  .ad-card { padding: 0; overflow: hidden; }
+  .post-header { padding: 0.85rem 1rem 0.5rem; display: flex; justify-content: space-between; align-items: flex-start; }
+  .post-author { display: flex; gap: 0.65rem; align-items: center; }
+  .post-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #dcfce7; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  }
+  .author-name { font-weight: 700; font-size: 0.95rem; }
+  .sponsored-tag { font-size: 0.8rem; color: var(--fb-muted); display: flex; align-items: center; gap: 0.25rem; }
+
+  .post-copy { padding: 0.25rem 1rem 0.85rem; font-size: 0.95rem; line-height: 1.45; }
+  .post-copy p { margin-bottom: 0.5rem; }
+
+  /* Ad Creative Visual */
+  .ad-creative {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: white;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .ad-badge {
+    display: inline-block; background: #fef08a; color: #854d0e;
+    font-weight: 800; font-size: 0.78rem; padding: 0.25rem 0.75rem;
+    border-radius: 99px; margin-bottom: 0.85rem; text-transform: uppercase;
+  }
+  .ad-creative h2 { font-size: 1.65rem; margin-bottom: 0.5rem; line-height: 1.25; }
+  .ad-creative p { font-size: 0.95rem; opacity: 0.95; margin-bottom: 1.25rem; }
+  .ad-items-row {
+    display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;
+  }
+  .ad-mini-card {
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(4px);
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  /* Ad Link & CTA Footer */
+  .ad-cta-bar {
+    background: #f0f2f5;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid #e4e6eb;
+    border-bottom: 1px solid #e4e6eb;
+  }
+  .ad-domain { font-size: 0.75rem; color: var(--fb-muted); text-transform: uppercase; }
+  .ad-headline { font-weight: 700; font-size: 1rem; margin: 0.15rem 0; }
+  .ad-sub { font-size: 0.82rem; color: var(--fb-muted); }
+  .ad-cta-btn {
+    background: #e4e6eb; color: var(--fb-text); border: none;
+    padding: 0.55rem 1rem; border-radius: 6px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .ad-cta-btn:hover { background: #d8dadf; }
+
+  /* Reactions & Actions */
+  .post-stats {
+    padding: 0.6rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--fb-muted);
+    border-bottom: 1px solid #e4e6eb;
+  }
+  .post-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0.25rem 0.5rem;
+  }
+  .action-btn {
+    background: transparent; border: none; padding: 0.55rem;
+    border-radius: 6px; font-weight: 600; color: var(--fb-muted);
+    cursor: pointer; font-size: 0.9rem;
+  }
+  .action-btn:hover { background: #f2f2f2; }
+  .action-btn.liked { color: var(--fb-blue); }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .feed-layout { grid-template-columns: 1fr; }
+    .cover-photo { height: 200px; padding: 1.5rem; }
+    .cover-photo h2 { font-size: 1.5rem; }
+    .cover-emojis { display: none; }
+    .avatar { width: 96px; height: 96px; font-size: 3rem; }
+  }
+  @media (max-width: 520px) {
+    .fb-search { display: none; }
+    .profile-identity { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- FB Top Navigation -->
+  <nav class="fb-navbar">
+    <div class="fb-left">
+      <div class="fb-logo">f</div>
+      <input type="text" class="fb-search" placeholder="Пребарај на Facebook" value="SvezoDoma Прилеп">
+    </div>
+    <div style="font-size: 0.85rem; color: var(--fb-muted); font-weight: 600;">Преглед на FB Страница и Реклама</div>
+  </nav>
+
+  <!-- FB Page Header -->
+  <div class="page-header-wrap">
+    <div class="page-container">
+      <div class="cover-photo">
+        <h2>Свежи намирници до твојата врата за 30 мин.</h2>
+        <p>Бесплатна достава низ Прилеп за сите нарачки над 1.000 ден.</p>
+        <div class="cover-emojis">🥬🍎🥛🥖🥩</div>
+      </div>
+
+      <div class="profile-bar">
+        <div class="profile-identity">
+          <div class="avatar">🥬</div>
+          <div class="page-titles">
+            <h1>SvezoDoma <span class="verified">✓</span></h1>
+            <div class="page-stats">1,4 илј. допаѓања • 1,6 илј. следбеници • Услуга за достава на намирници</div>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn-fb-primary" id="ctaTopBtn">🛒 Нарачај веднаш</button>
+          <button class="btn-fb-secondary" id="followBtn">👍 Следи</button>
+        </div>
+      </div>
+
+      <div class="page-tabs">
+        <div class="tab active">Објави</div>
+        <div class="tab">За нас</div>
+        <div class="tab">Рецензии (4.9 ★)</div>
+        <div class="tab">Фотографии</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Feed -->
+  <div class="feed-layout">
+    <!-- Left Column: Page Info -->
+    <aside>
+      <div class="fb-card">
+        <h3>Информации</h3>
+        <div class="intro-item"><span class="intro-icon">ℹ️</span><span>Најбрза достава на свежо овошје, зеленчук, пекара и намирници од маркет.</span></div>
+        <div class="intro-item"><span class="intro-icon">📍</span><span>Прилеп, Македонија</span></div>
+        <div class="intro-item"><span class="intro-icon">📞</span><span>070 123 456</span></div>
+        <div class="intro-item"><span class="intro-icon">🌐</span><span style="color: var(--fb-blue); font-weight: 600;">svezodoma.mk</span></div>
+        <div class="intro-item"><span class="intro-icon">🕒</span><span style="color: var(--brand-green); font-weight: 600;">Отворено сега (08:00 - 22:00)</span></div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Sponsored Ad Post -->
+    <main>
+      <article class="fb-card ad-card">
+        <div class="post-header">
+          <div class="post-author">
+            <div class="post-avatar">🥬</div>
+            <div>
+              <div class="author-name">SvezoDoma</div>
+              <div class="sponsored-tag">Спонзорирано • 🌐</div>
+            </div>
+          </div>
+          <span style="color: var(--fb-muted); font-weight: 700;">•••</span>
+        </div>
+
+        <div class="post-copy">
+          <p>Не троши време во гужви и редици на каса! 🛒💨</p>
+          <p>Одбери сè што ти треба за дома од твојот телефон — свежо овошје, зеленчук, топол леб, млечни производи или месо — и ние ти ги носиме пред врата за само <strong>30 минути</strong>! 🚚</p>
+          <p>✅ <strong>Бесплатна достава низ Прилеп</strong> за нарачки над 1.000 ден.</p>
+        </div>
+
+        <!-- Ad Visual Banner -->
+        <div class="ad-creative">
+          <span class="ad-badge">🚚 Брза достава за 30 мин.</span>
+          <h2>Маркетот доаѓа кај тебе дома!</h2>
+          <p>Над 100 свежи производи на еден клик</p>
+          <div class="ad-items-row">
+            <div class="ad-mini-card">🍌 Банани 75 ден.</div>
+            <div class="ad-mini-card">🥛 Млеко 68 ден.</div>
+            <div class="ad-mini-card">🍞 Селски леб 45 ден.</div>
+            <div class="ad-mini-card">🍅 Домати 90 ден.</div>
+          </div>
+        </div>
+
+        <!-- Ad Link Preview Bar -->
+        <div class="ad-cta-bar">
+          <div>
+            <div class="ad-domain">SVEZODOMA.MK</div>
+            <div class="ad-headline">Нарачај свежи намирници онлајн — Прилеп</div>
+            <div class="ad-sub">Бесплатна достава над 1.000 ден. Плаќање при достава.</div>
+          </div>
+          <button class="ad-cta-btn" id="adCtaBtn">Нарачај веднаш</button>
+        </div>
+
+        <!-- Stats & Interactive Buttons -->
+        <div class="post-stats">
+          <span>👍❤️ <span id="likeCount">148</span></span>
+          <span>24 коментари • 19 споделувања</span>
+        </div>
+
+        <div class="post-actions">
+          <button class="action-btn" id="likeBtn">👍 Ми се допаѓа</button>
+          <button class="action-btn" id="commentBtn">💬 Коментирај</button>
+          <button class="action-btn" id="shareBtn">↗️ Сподели</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  let liked = false;
+  let likes = 148;
+  let following = false;
+
+  function toggleLike() {
+    liked = !liked;
+    likes += liked ? 1 : -1;
+    $('likeCount').textContent = likes;
+    $('likeBtn').classList.toggle('liked', liked);
+  }
+
+  function toggleFollow() {
+    following = !following;
+    $('followBtn').textContent = following ? '✓ Следите' : '👍 Следи';
+  }
+
+  function openShopDemo() {
+    alert('Ова копче води директно до твојата веб-страница SvezoDoma за нарачка!');
+  }
+
+  function init() {
+    $('likeBtn').addEventListener('click', toggleLike);
+    $('followBtn').addEventListener('click', toggleFollow);
+    $('adCtaBtn').addEventListener('click', openShopDemo);
+    $('ctaTopBtn').addEventListener('click', openShopDemo);
+    $('commentBtn').addEventListener('click', () => alert('Корисниците можат да прашаат за достава или производи во коментар.'));
+    $('shareBtn').addEventListener('click', () => alert('Линкот од рекламата е подготвен за споделување!'));
+  }
+
+  init();
+</script>
+</body>
+</html>

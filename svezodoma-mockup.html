@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SvezoDoma - Достава на намирници</title>
+<style>
+  :root {
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); }
+  
+  /* Header */
+  header {
+    background: var(--card);
+    padding: 1rem 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+  .search-bar {
+    flex: 1;
+    min-width: 200px;
+    max-width: 450px;
+    margin: 0 1rem;
+    padding: 0.65rem 1.2rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 99px;
+    outline: none;
+  }
+  .cart-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 99px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Container */
+  .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+  /* Hero Banner */
+  .banner {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  .banner p { opacity: 0.9; margin-bottom: 1.25rem; }
+  .banner button {
+    background: white;
+    color: var(--primary-dark);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Categories */
+  .categories {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cat-pill {
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    padding: 0.6rem 1.2rem;
+    border-radius: 99px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cat-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* Product Grid */
+  .section-title { font-size: 1.25rem; margin-bottom: 1rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-img {
+    height: 130px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .weight { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .price { font-weight: 700; font-size: 1.1rem; }
+  .add-btn {
+    background: #dcfce7;
+    color: var(--primary-dark);
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .add-btn:hover { background: var(--primary); color: white; }
+
+  /* Responsive Rules */
+  @media (max-width: 768px) {
+    header {
+      padding: 0.85rem 1rem;
+    }
+    .search-bar {
+      order: 3;
+      flex: 1 1 100%;
+      max-width: 100%;
+      margin: 0;
+    }
+    .banner {
+      padding: 1.5rem;
+    }
+    .banner h1 {
+      font-size: 1.45rem;
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .logo { font-size: 1.25rem; }
+    .cart-btn { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🥬 SvezoDoma</div>
+    <input type="text" class="search-bar" placeholder="Пребарај млеко, леб, овошје...">
+    <button class="cart-btn">🛒 Кошничка (3)</button>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <div>
+        <h1>Свежи намирници до твојата врата за 30 мин.</h1>
+        <p>Бесплатна достава низ Прилеп за сите нарачки над 1.000 ден.</p>
+        <button>Нарачај веднаш</button>
+      </div>
+    </section>
+
+    <section class="categories">
+      <button class="cat-pill active">Сите</button>
+      <button class="cat-pill">🍎 Овошје и зеленчук</button>
+      <button class="cat-pill">🥛 Млечни производи</button>
+      <button class="cat-pill">🥖 Пекара</button>
+      <button class="cat-pill">🥩 Месо и сувомеснато</button>
+      <button class="cat-pill">🥤 Пијалоци</button>
+    </section>
+
+    <h2 class="section-title">Најпродавани производи</h2>
+    <section class="grid">
+      <div class="card">
+        <div class="card-img">🍌</div>
+        <h3>Свежи банани</h3>
+        <div class="weight">1 кг</div>
+        <div class="card-footer">
+          <span class="price">75 ден.</span>
+          <button class="add-btn">+ Додај</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🥛</div>
+        <h3>Трајно млеко 3.2%</h3>
+        <div class="weight">1 литар</div>
+        <div class="card-footer">
+          <span class="price">68 ден.</span>
+          <button class="add-btn">+ Додај</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🍞</div>
+        <h3>Домашен селски леб</h3>
+        <div class="weight">600 гр</div>
+        <div class="card-footer">
+          <span class="price">45 ден.</span>
+          <button class="add-btn">+ Додај</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🍅</div>
+        <h3>Домашни домати</h3>
+        <div class="weight">1 кг</div>
+        <div class="card-footer">
+          <span class="price">90 ден.</span>
+          <button class="add-btn">+ Додај</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
