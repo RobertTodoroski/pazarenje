@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SvezoDoma - Достава на намирници</title>
+<style>
+  :root {
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); }
+  
+  /* Header */
+  header {
+    background: var(--card);
+    padding: 1rem 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); cursor: pointer; }
+  .search-bar {
+    flex: 1;
+    min-width: 200px;
+    max-width: 450px;
+    margin: 0 1rem;
+    padding: 0.65rem 1.2rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 99px;
+    outline: none;
+  }
+  .search-bar:focus { border-color: var(--primary); }
+  .cart-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 99px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cart-btn:hover { background: var(--primary-dark); }
+
+  /* Container */
+  .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+  /* Hero Banner */
+  .banner {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  .banner p { opacity: 0.9; margin-bottom: 1.25rem; }
+  .banner button {
+    background: white;
+    color: var(--primary-dark);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Categories */
+  .categories {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cat-pill {
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    padding: 0.6rem 1.2rem;
+    border-radius: 99px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cat-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* Product Grid */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .section-title { font-size: 1.25rem; }
+  .product-count { color: var(--muted); font-size: 0.9rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-img {
+    height: 120px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    margin-bottom: 0.75rem;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .weight { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .price { font-weight: 700; font-size: 1.1rem; }
+  .add-btn {
+    background: #dcfce7;
+    color: var(--primary-dark);
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .add-btn:hover { background: var(--primary); color: white; }
+
+  /* Cart Drawer */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    z-index: 200;
+  }
+  .overlay.open { display: block; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background: var(--card);
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.25s ease;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+  }
+  .drawer.open { right: 0; }
+  .drawer-header {
+    padding: 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .close-btn {
+    background: #f1f5f9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+  }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 0.5rem;
+  }
+  .cart-item-info { display: flex; align-items: center; gap: 0.65rem; }
+  .cart-item-emoji { font-size: 1.6rem; }
+  .qty-controls { display: flex; align-items: center; gap: 0.4rem; }
+  .qty-btn {
+    background: #f1f5f9;
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .drawer-footer {
+    padding: 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .checkout-btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .checkout-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 0.65rem 1.25rem;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Responsive Rules */
+  @media (max-width: 768px) {
+    header { padding: 0.85rem 1rem; }
+    .search-bar { order: 3; flex: 1 1 100%; max-width: 100%; margin: 0; }
+    .banner { padding: 1.5rem; }
+    .banner h1 { font-size: 1.45rem; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+  }
+  @media (max-width: 420px) {
+    .logo { font-size: 1.25rem; }
+    .cart-btn { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" id="logoBtn">🥬 SvezoDoma</div>
+    <input type="text" class="search-bar" id="searchInput" placeholder="Пребарај млеко, леб, овошје...">
+    <button class="cart-btn" id="openCartBtn">🛒 Кошничка (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <div>
+        <h1>Свежи намирници до твојата врата за 30 мин.</h1>
+        <p>Бесплатна достава низ Прилеп за сите нарачки над 1.000 ден.</p>
+        <button id="scrollProductsBtn">Нарачај веднаш</button>
+      </div>
+    </section>
+
+    <section class="categories" id="categoryList"></section>
+
+    <div class="section-header">
+      <h2 class="section-title" id="sectionTitle">Сите</h2>
+      <span class="product-count" id="productCount"></span>
+    </div>
+    <section class="grid" id="productGrid"></section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>🛒 Твојата кошничка</h3>
+      <button class="close-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Вкупно:</span>
+        <span id="cartTotal">0 ден.</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" disabled>Потврди нарачка</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  /* 1. КОНФИГУРАЦИЈА */
+  const CATEGORIES = [
+    { id: 'all', name: 'Сите', emoji: '', match: () => true },
+    { id: 'produce', name: 'Овошје и зеленчук', emoji: '🍎', match: c => c === 'produce' },
+    { id: 'dairy', name: 'Млечни производи', emoji: '🥛', match: c => c === 'dairy' },
+    { id: 'bakery', name: 'Пекара', emoji: '🥖', match: c => c === 'bakery' },
+    { id: 'meat', name: 'Месо и сувомеснато', emoji: '🥩', match: c => c === 'meat' },
+    { id: 'drinks', name: 'Пијалоци', emoji: '🥤', match: c => c === 'drinks' },
+    { id: 'sweets', name: 'Слатки и грицки', emoji: '🍫', match: c => c === 'sweets' },
+    { id: 'home', name: 'Хигиена и дом', emoji: '🧻', match: c => c === 'home' }
+  ];
+
+  /* 2. СОСТОЈБА */
+  const state = {
+    products: [],
+    activeCategory: 'all',
+    searchQuery: '',
+    cart: []
+  };
+
+  /* 3. ПОМОШНИ ФУНКЦИИ */
+  const $ = id => document.getElementById(id);
+  const formatLabel = ({ emoji, name }) => [emoji, name].filter(Boolean).join(' ');
+  const getActiveCat = () => CATEGORIES.find(c => c.id === state.activeCategory);
+
+ function getFilteredProducts() {
+  const cat = getActiveCat();
+  const words = state.searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
+
+  return state.products.filter(p => 
+    cat.match(p.category) && words.every(w => p.searchText.includes(w))
+  );
+}
+
+  let toastTimer;
+  function showToast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function toggleDrawer(open) {
+    $('overlay').classList.toggle('open', open);
+    $('cartDrawer').classList.toggle('open', open);
+  }
+
+  /* 4. РЕНДЕР ФУНКЦИИ */
+  function renderCategories() {
+    $('categoryList').innerHTML = CATEGORIES.map(cat => `
+      <button class="cat-pill ${cat.id === state.activeCategory ? 'active' : ''}" data-id="${cat.id}">
+        ${formatLabel(cat)}
+      </button>
+    `).join('');
+  }
+
+  function renderProducts() {
+    const items = getFilteredProducts();
+    $('sectionTitle').textContent = state.searchQuery ? `Резултати за "${state.searchQuery}"` : formatLabel(getActiveCat());
+    $('productCount').textContent = `${items.length} производи`;
+
+    $('productGrid').innerHTML = items.length
+      ? items.slice(0,100).map(p => `
+          <div class="card">
+            <div class="card-img">${p.emoji}</div>
+            <h3>${p.name}</h3>
+            <div class="weight">${p.weight}</div>
+            <div class="card-footer">
+              <span class="price">${p.price} ден.</span>
+              <button class="add-btn" data-id="${p.id}">+ Додај</button>
+            </div>
+          </div>
+        `).join('')
+      : `<p style="color: var(--muted); grid-column: 1/-1; padding: 2rem 0;">Нема пронајдено производи.</p>`;
+  }
+
+  function renderCart() {
+    const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+    const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+    $('cartCount').textContent = qty;
+    $('cartTotal').textContent = `${total} ден.`;
+    $('checkoutBtn').disabled = !state.cart.length;
+
+    $('cartItems').innerHTML = state.cart.length
+      ? state.cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <span class="cart-item-emoji">${item.emoji}</span>
+              <div>
+                <div style="font-weight: 600;">${item.name}</div>
+                <div style="font-size: 0.85rem; color: var(--muted);">${item.price} ден. x ${item.qty}</div>
+              </div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+              <span style="font-weight: 600; min-width: 18px; text-align: center;">${item.qty}</span>
+              <button class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+            </div>
+          </div>
+        `).join('')
+      : `<p style="color: var(--muted); text-align: center; margin-top: 2rem;">Кошничката е празна.</p>`;
+  }
+
+  /* 5. АКЦИИ И ВЧИТУВАЊЕ ПОДАТОЦИ */
+  async function loadProducts() {
+    try {
+      const res = await fetch('./products.json');
+      const raw = await res.json();
+      state.products = raw.map(([category, emoji, name, weight, price, hiddenName = ''], i) => ({
+        id: i + 1,
+        category,
+        emoji,
+        name,
+        weight,
+        price,
+        searchText: `${name} ${hiddenName}`.toLowerCase()
+      }));
+      // renderProducts();
+    } catch (err) {
+      $('productGrid').innerHTML = `<p style="color: #dc2626; grid-column: 1/-1; padding: 1.5rem 0;">Грешка при вчитување на products.json. Отвори ја страницата преку локален сервер (Live Server или python -m http.server).</p>`;
+    }
+  }
+
+  function setCategory(id) {
+    state.activeCategory = id;
+    renderCategories();
+    renderProducts();
+  }
+
+  function addToCart(id) {
+    const product = state.products.find(p => p.id === id);
+    const existing = state.cart.find(i => i.id === id);
+    existing ? existing.qty++ : state.cart.push({ ...product, qty: 1 });
+    renderCart();
+    showToast(`Додадено: ${formatLabel(product)}`);
+  }
+
+  function updateQty(id, delta) {
+    const idx = state.cart.findIndex(i => i.id === id);
+    if (idx === -1) return;
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function handleCategoryClick(e) {
+    const btn = e.target.closest('.cat-pill');
+    if (btn) setCategory(btn.dataset.id);
+  }
+
+  function handleProductClick(e) {
+    const btn = e.target.closest('.add-btn');
+    if (btn) addToCart(Number(btn.dataset.id));
+  }
+
+  function handleCartClick(e) {
+    const btn = e.target.closest('.qty-btn');
+    if (!btn) return;
+    const delta = btn.dataset.action === 'inc' ? 1 : -1;
+    updateQty(Number(btn.dataset.id), delta);
+  }
+
+  let searchTimer;
+  function handleSearch(e) {
+    clearTimeout(searchTimer);
+    const val = e.target.value.trim();
+    searchTimer = setTimeout(() => {
+      state.searchQuery = val;
+      renderProducts();
+    }, 50);
+  }
+
+  function handleReset() {
+    clearTimeout(searchTimer);
+    $('searchInput').value = '';
+    state.searchQuery = '';
+    setCategory('all');
+  }
+
+  function handleCheckout() {
+    const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+    alert(`Нарачката од ${total} ден. е успешно примена!`);
+    state.cart = [];
+    renderCart();
+    toggleDrawer(false);
+  }
+
+  function init() {
+    $('categoryList').addEventListener('click', handleCategoryClick);
+    $('productGrid').addEventListener('click', handleProductClick);
+    $('cartItems').addEventListener('click', handleCartClick);
+    $('searchInput').addEventListener('input', handleSearch);
+    $('openCartBtn').addEventListener('click', () => toggleDrawer(true));
+    $('closeCartBtn').addEventListener('click', () => toggleDrawer(false));
+    $('overlay').addEventListener('click', () => toggleDrawer(false));
+    $('scrollProductsBtn').addEventListener('click', () => $('categoryList').scrollIntoView({ behavior: 'smooth' }));
+    $('logoBtn').addEventListener('click', handleReset);
+    $('checkoutBtn').addEventListener('click', handleCheckout);
+
+    renderCategories();
+    renderCart();
+    loadProducts();
+  }
+
+  init();
+</script>
+</body>
+</html>
